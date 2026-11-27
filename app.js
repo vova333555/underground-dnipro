@@ -2,14 +2,18 @@
   const $ = (s, root=document) => root.querySelector(s);
   const langSelect = $("#language");
   let lang = localStorage.getItem("ug-lang") || "uk";
-  let category = "all", query = "", quizIndex = 0, score = 0, answered = false;
+  let category = "all", query = "", directoryGroup = "all", directoryQuery = "", selectedDirectoryCell = 1, quizIndex = 0, score = 0, answered = false;
   const t = (uk,en) => lang === "uk" ? uk : en;
   const translations = {
-    navGuide:["Довідник","Guide"],navSteps:["Як почати","Getting started"],navMarks:["Маркування","Markings"],navGame:["Гра","Game"],
+    navGuide:["Довідник","Directory"],navSteps:["Як почати","Getting started"],navMarks:["Маркування","Markings"],navGame:["Гра","Game"],
     eyebrow:["МЕНШЕ СМІТТЯ — БІЛЬШЕ МАЙБУТНЬОГО","LESS WASTE — MORE FUTURE"],
     heroTitle:["Сортувати —<br><em>це просто.</em>","Sorting —<br><em>made simple.</em>"],
     heroText:["Знайди, куди здати річ, і зроби перший крок до чистішого міста.","Find where to take an item and make your first step toward a cleaner city."],
-    heroCta:["Знайти контейнер","Find a collection point"],heroNote:["Локальні поради для Дніпра та України","Local guidance for Dnipro and Ukraine"],
+    heroCta:["Відкрити довідник","Browse the directory"],heroNote:["Локальні поради для Дніпра та України","Local guidance for Dnipro and Ukraine"],
+    directoryEyebrow:["01 / ДОВІДНИК ВТОРСИРОВИНИ","01 / RECYCLING DIRECTORY"],directoryTitle:["Довідник вторсировини","Recycling directory"],directoryText:["61 клітинка сортування з правилами приймання, підготовки та винятками зі станції Underground Dnipro.","Explore 61 sorting cells with acceptance, preparation, and exception rules from the Underground Dnipro station."],
+    directorySearch:["Наприклад, фольга, батарейка або контейнер №16","Try foil, battery, or container #16"],directoryCount:["клітинок","cells"],directoryNoResults:["Нічого не знайдено. Спробуй іншу назву або номер контейнера.","No matches. Try another item name or container number."],
+    directoryAccepted:["Що приймаємо","Accepted items"],directoryPreparation:["Як підготувати","How to prepare"],directoryNotAccepted:["Що не приймаємо","Not accepted"],directoryTarget:["Цільова клітинка","Target cell"],directoryContainer:["Контейнер №","Container #"],directorySearchLabel:["Пошук у довіднику","Search the directory"],directoryCategoriesLabel:["Категорії вторсировини","Recycling categories"],
+    directoryNoPrep:["Окремі вимоги до підготовки у PDF не зазначені.","The PDF lists no specific preparation rules."],directoryNoExceptions:["Окремі винятки у PDF не зазначені.","The PDF lists no specific exceptions."],
     guideTitle:["Куди викинути?","Where does it go?"],guideText:["Почни вводити назву предмета — підкажемо, як підготувати його до переробки.","Type an item to learn how to prepare it for recycling."],
     searchPlaceholder:["Наприклад, пластикова пляшка","Try plastic bottle"],suggest:["Не знайшли? Запропонувати предмет ↗","Can't find it? Suggest an item ↗"],
     stepsTitle:["Почни з трьох кроків","Start with three steps"],stepsText:["Не потрібно змінювати все одразу. Обери одну звичку та рухайся у своєму темпі.","You don't need to change everything at once. Pick one habit and go at your own pace."],
@@ -25,7 +29,9 @@
     document.documentElement.lang=lang; langSelect.value=lang; localStorage.setItem("ug-lang",lang);
     document.querySelectorAll("[data-i18n]").forEach(el=>{const pair=translations[el.dataset.i18n];if(pair)el.innerHTML=pair[lang==="uk"?0:1]});
     document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const pair=translations[el.dataset.i18nPlaceholder];if(pair)el.placeholder=pair[lang==="uk"?0:1]});
-    renderFilters();renderChips();renderItems();renderSteps();renderMarks();renderQuiz();renderFaq();
+    $("#directory-search").setAttribute("aria-label",directoryText("directorySearchLabel"));
+    $("#directory-filters").setAttribute("aria-label",directoryText("directoryCategoriesLabel"));
+    renderFilters();renderChips();renderItems();renderSteps();renderMarks();renderQuiz();renderFaq();renderDirectory();
   }
   function renderFilters(){ $("#category-filters").innerHTML=APP_DATA.categories.map(c=>'<button class="filter '+(category===c.id?'active':'')+'" data-category="'+c.id+'">'+c[lang]+'</button>').join(""); }
   function renderChips(){ $("#quick-tags").innerHTML=APP_DATA.quickTags.map((x,i)=>'<button class="chip" data-tag="'+i+'">'+x+'</button>').join(""); }
@@ -39,8 +45,61 @@
   function renderMarks(){$("#mark-grid").innerHTML=APP_DATA.marks.map(m=>'<article class="mark-card"><div class="mark-code" style="border-color:'+m[5]+';color:'+m[5]+'">'+m[0]+'</div><h3>'+m[lang==="uk"?1:3]+'</h3><p>'+m[lang==="uk"?2:4]+'</p></article>').join("");}
   function renderQuiz(){const q=APP_DATA.quiz[quizIndex%APP_DATA.quiz.length];$("#quiz-count").textContent=String(quizIndex%APP_DATA.quiz.length+1).padStart(2,"0")+" / 05";$("#quiz-emoji").textContent=q.emoji;$("#quiz-item").textContent=q[lang];$("#quiz-feedback").textContent=answered?(lang==="uk"?q.whyUk:q.whyEn):(lang==="uk"?"Куди її відсортуєш?":"Which bin would you choose?");$("#score").textContent=score;$("#bin-buttons").innerHTML=APP_DATA.categories.filter(c=>c.id!=="all").map(c=>'<button class="bin-button" data-bin="'+c.id+'" '+(answered?"disabled":"")+'>'+c[lang]+'</button>').join("");}
   function renderFaq(){$("#faq-list").innerHTML=APP_DATA.faq.map((f,i)=>'<article class="faq-item"><button class="faq-question" aria-expanded="false">'+f[lang==="uk"?0:2]+'<span>＋</span></button><div class="faq-answer">'+f[lang==="uk"?1:3]+'</div></article>').join("");}
+  function directoryText(key){return translations[key][lang==="uk"?0:1]}
+  function directoryElement(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el}
+  function renderDirectory(){
+    const filters=$("#directory-filters"),grid=$("#directory-grid"),detail=$("#directory-detail");
+    filters.replaceChildren();grid.replaceChildren();
+    APP_DATA.directoryGroups.forEach(group=>{
+      const button=directoryElement("button","filter"+(directoryGroup===group.id?" active":""));
+      button.type="button";button.dataset.directoryGroup=group.id;button.setAttribute("aria-pressed",directoryGroup===group.id?"true":"false");
+      button.textContent=group[lang];filters.append(button);
+    });
+    const needle=directoryQuery.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+    const matches=APP_DATA.directoryCells.filter(cell=>{
+      const inGroup=directoryGroup==="all"||cell.group===directoryGroup;
+      const group=APP_DATA.directoryGroups.find(item=>item.id===cell.group);
+      const haystack=(JSON.stringify(cell)+" "+group.uk+" "+group.en+" №"+cell.number+" #"+cell.number).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+      return inGroup&&(!needle||haystack.includes(needle));
+    });
+    $("#directory-count").textContent=matches.length+" "+directoryText("directoryCount");
+    if(!matches.length){
+      grid.append(directoryElement("p","directory-empty",directoryText("directoryNoResults")));
+      detail.hidden=true;detail.replaceChildren();return;
+    }
+    if(!matches.some(cell=>cell.number===selectedDirectoryCell))selectedDirectoryCell=matches[0].number;
+    const groupName=id=>APP_DATA.directoryGroups.find(group=>group.id===id)[lang];
+    matches.forEach(cell=>{
+      const button=directoryElement("button","directory-cell"+(cell.number===selectedDirectoryCell?" active":""));
+      button.type="button";button.dataset.directoryCell=cell.number;button.setAttribute("aria-expanded",cell.number===selectedDirectoryCell?"true":"false");
+      const top=directoryElement("span","directory-card-top");
+      top.append(directoryElement("span","directory-cell-number",String(cell.number).padStart(2,"0")));
+      top.append(directoryElement("span","directory-card-target","№ "+cell.number));
+      button.append(top,directoryElement("strong","directory-cell-title",cell[lang]),directoryElement("span","directory-cell-group",groupName(cell.group)));
+      grid.append(button);
+    });
+    const cell=matches.find(item=>item.number===selectedDirectoryCell);
+    detail.hidden=false;detail.replaceChildren();
+    const header=directoryElement("div","directory-detail-header");
+    const heading=directoryElement("div","");
+    heading.append(directoryElement("span","eyebrow","UNDERGROUND / "+groupName(cell.group)),directoryElement("h3","directory-detail-title",cell[lang]));
+    header.append(heading,directoryElement("span","directory-target",directoryText("directoryContainer")+" "+cell.number));
+    detail.append(header);
+    const addField=(labelKey,value,className,fallbackKey)=>{
+      const section=directoryElement("section","directory-field "+className);
+      section.append(directoryElement("h4","",directoryText(labelKey)));
+      section.append(directoryElement("p","",value||directoryText(fallbackKey)));
+      detail.append(section);
+    };
+    addField("directoryAccepted",cell.accepted[lang],"accepted","directoryNoExceptions");
+    addField("directoryPreparation",cell.prepare&&cell.prepare[lang],"preparation","directoryNoPrep");
+    addField("directoryNotAccepted",cell.notAccepted&&cell.notAccepted[lang],"not-accepted","directoryNoExceptions");
+  }
   $("#search-input").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();renderItems()});
   $("#category-filters").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(b){category=b.dataset.category;renderFilters();renderItems()}});
+  $("#directory-search").addEventListener("input",e=>{directoryQuery=e.target.value.trim();renderDirectory()});
+  $("#directory-filters").addEventListener("click",e=>{const b=e.target.closest("[data-directory-group]");if(b){directoryGroup=b.dataset.directoryGroup;renderDirectory()}});
+  $("#directory-grid").addEventListener("click",e=>{const b=e.target.closest("[data-directory-cell]");if(b){selectedDirectoryCell=Number(b.dataset.directoryCell);renderDirectory()}});
   $("#quick-tags").addEventListener("click",e=>{const b=e.target.closest("[data-tag]");if(b){const item=APP_DATA.quickTags[+b.dataset.tag];$("#search-input").value=item;query=item.toLowerCase();category="all";renderFilters();renderItems();$("#search-input").focus()}});
   $("#checklist").addEventListener("change",e=>{if(e.target.matches("[data-step]")){const ids=[...document.querySelectorAll("[data-step]:checked")].map(x=>+x.dataset.step);localStorage.setItem("ug-steps",JSON.stringify(ids));e.target.closest(".step").classList.toggle("done",e.target.checked);updateProgress()}});
   $("#mark-grid").addEventListener("click",()=>{});
