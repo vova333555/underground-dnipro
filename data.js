@@ -72,6 +72,25 @@ const APP_DATA = {
     {id:"hazardous",uk:"Небезпечне й електроніка",en:"Hazardous waste and electronics"},
     {id:"other",uk:"Інше та спеціальні клітинки",en:"Other and special cells"}
   ],
+  directoryMaterials: {
+    7:{uk:"PE (поліетилен); маркування 4 — LDPE",en:"PE (polyethylene); code 4 — LDPE"},
+    15:{uk:"HDPE, код 2",en:"HDPE, code 2"},
+    16:{uk:"PET, код 1",en:"PET, code 1"},
+    17:{uk:"PET / PETE, код 1",en:"PET / PETE, code 1"},
+    18:{uk:"PET, код 1",en:"PET, code 1"},
+    19:{uk:"HDPE, код 2",en:"HDPE, code 2"},
+    20:{uk:"PP, код 5",en:"PP, code 5"},
+    21:{uk:"PP, код 5",en:"PP, code 5"},
+    22:{uk:"PP, код 5",en:"PP, code 5"},
+    23:{uk:"PS, код 6",en:"PS, code 6"},
+    24:{uk:"PS, код 6",en:"PS, code 6"},
+    30:{uk:"PS, код 6",en:"PS, code 6"},
+    31:{uk:"LDPE, код 4",en:"LDPE, code 4"},
+    39:{uk:"LDPE, код 4",en:"LDPE, code 4"},
+    43:{uk:"PAMM (поліамід)",en:"PAMM (polyamide)"},
+    44:{uk:"ABS",en:"ABS"},
+    58:{uk:"LDPE, код 4",en:"LDPE, code 4"}
+  },
   directoryCells: [
     {number:1,group:"metal",uk:"Алюмінієва фольга",en:"Aluminum foil",accepted:{uk:"Фольга, алюмінієві тюбики та алюмінієві кришки без пластикових деталей.",en:"Foil, aluminum tubes, and aluminum lids without plastic parts."},prepare:{uk:"Здавати без наліпок, чистою та сухою, без залишків їжі. Фольга не повинна мати прошарків пластику чи паперу. Перевірка: легко надривається, мнеться і тримає форму після зминання.",en:"Remove stickers. Submit clean and dry, with no food residue. Foil must not contain plastic or paper layers. Check it: true foil tears and crumples easily and keeps its shape."},notAccepted:{uk:"Фольга з прошарками пластику або паперу; матеріал, який тягнеться та не тримає форму після зминання.",en:"Foil laminated with plastic or paper; material that stretches and does not keep its shape after crumpling."}},
     {number:2,group:"metal",uk:"Алюмінієві банки",en:"Aluminum cans",accepted:{uk:"Банки з-під напоїв і корму для тварин.",en:"Beverage and pet-food cans."},prepare:{uk:"Банки не магнітні. Здавати чистими й сухими; перед здачею зменшити об’єм — здавити або зім’яти.",en:"The cans are non-magnetic. Submit clean and dry; reduce their volume by crushing or flattening them."}},
