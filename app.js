@@ -15,7 +15,7 @@
     directoryAccepted:["Що приймаємо","Accepted items"],directoryPreparation:["Як підготувати","How to prepare"],directoryNotAccepted:["Що не приймаємо","Not accepted"],directoryTarget:["Цільова клітинка","Target cell"],directoryContainer:["Контейнер №","Container #"],directorySearchLabel:["Пошук у довіднику","Search the directory"],directoryCategoriesLabel:["Категорії вторсировини","Recycling categories"],
     directoryNoPrep:["Окремі вимоги до підготовки у PDF не зазначені.","The PDF lists no specific preparation rules."],directoryNoExceptions:["Окремі винятки у PDF не зазначені.","The PDF lists no specific exceptions."],
     guideTitle:["Куди викинути?","Where does it go?"],guideText:["Почни вводити назву предмета — підкажемо, як підготувати його до переробки.","Type an item to learn how to prepare it for recycling."],
-    searchPlaceholder:["Наприклад, пластикова пляшка","Try plastic bottle"],suggest:["Не знайшли? Запропонувати предмет ↗","Can't find it? Suggest an item ↗"],
+    searchPlaceholder:["Наприклад, пластикова пляшка","Try plastic bottle"],popularItems:["Найчастіші предмети","Common items"],suggest:["Не знайшли? Запропонувати предмет ↗","Can't find it? Suggest an item ↗"],
     stepsTitle:["Почни з трьох кроків","Start with three steps"],stepsText:["Не потрібно змінювати все одразу. Обери одну звичку та рухайся у своєму темпі.","You don't need to change everything at once. Pick one habit and go at your own pace."],
     progressLabel:["ТВІЙ ПРОГРЕС","YOUR PROGRESS"],progressText:["Кожна маленька дія має значення.","Every small action matters."],
     marksTitle:["Мова упаковки","Read the packaging"],marksText:["Маркування підкаже тип матеріалу. Воно не завжди гарантує, що річ приймуть у твоєму місті.","Markings identify material, but do not guarantee local acceptance."],
@@ -34,7 +34,7 @@
     renderFilters();renderChips();renderItems();renderSteps();renderMarks();renderQuiz();renderFaq();renderDirectory();
   }
   function renderFilters(){ $("#category-filters").innerHTML=APP_DATA.categories.map(c=>'<button class="filter '+(category===c.id?'active':'')+'" data-category="'+c.id+'">'+c[lang]+'</button>').join(""); }
-  function renderChips(){ $("#quick-tags").innerHTML=APP_DATA.quickTags.map((x,i)=>'<button class="chip" data-tag="'+i+'">'+x+'</button>').join(""); }
+  function renderChips(){ $("#quick-tags").innerHTML=APP_DATA.quickTags.map((x,i)=>'<button class="chip" data-tag="'+i+'">'+x[lang==="uk"?0:1]+'</button>').join(""); }
   function renderItems(){
     const found=APP_DATA.items.filter(x=>(category==="all"||x[2]===category)&&(!query||(x[lang==="uk"?0:1]+" "+x[6]+x[5]).toLowerCase().includes(query)));
     $("#result-count").textContent=lang==="uk"?found.length+" предметів у довіднику":found.length+" items in guide";
@@ -132,7 +132,7 @@
   $("#directory-search").addEventListener("input",e=>{directoryQuery=e.target.value.trim();renderDirectory()});
   $("#directory-filters").addEventListener("click",e=>{const b=e.target.closest("[data-directory-back]");if(b){if(directorySubgroup){directorySubgroup=""}else{directoryGroup=""}directoryQuery="";$("#directory-search").value="";selectedDirectoryCell=null;renderDirectory()}});
   $("#directory-grid").addEventListener("click",e=>{const group=e.target.closest("[data-directory-group]");if(group){directoryGroup=group.dataset.directoryGroup;directorySubgroup="";selectedDirectoryCell=null;renderDirectory();return}const subgroup=e.target.closest("[data-directory-subgroup]");if(subgroup){directorySubgroup=subgroup.dataset.directorySubgroup;selectedDirectoryCell=null;renderDirectory();return}const b=e.target.closest("[data-directory-cell]");if(b){selectedDirectoryCell=Number(b.dataset.directoryCell);renderDirectory()}});
-  $("#quick-tags").addEventListener("click",e=>{const b=e.target.closest("[data-tag]");if(b){const item=APP_DATA.quickTags[+b.dataset.tag];$("#search-input").value=item;query=item.toLowerCase();category="all";renderFilters();renderItems();$("#search-input").focus()}});
+  $("#quick-tags").addEventListener("click",e=>{const b=e.target.closest("[data-tag]");if(b){const item=APP_DATA.quickTags[+b.dataset.tag][lang==="uk"?0:1];$("#search-input").value=item;query=item.toLowerCase();category="all";renderFilters();renderItems();$("#search-input").focus()}});
   $("#checklist").addEventListener("change",e=>{if(e.target.matches("[data-step]")){const ids=[...document.querySelectorAll("[data-step]:checked")].map(x=>+x.dataset.step);localStorage.setItem("ug-steps",JSON.stringify(ids));e.target.closest(".step").classList.toggle("done",e.target.checked);updateProgress()}});
   $("#mark-grid").addEventListener("click",()=>{});
   $("#faq-list").addEventListener("click",e=>{const b=e.target.closest(".faq-question");if(b){const row=b.parentElement;row.classList.toggle("open");b.setAttribute("aria-expanded",row.classList.contains("open"));b.querySelector("span").textContent=row.classList.contains("open")?"−":"＋"}});

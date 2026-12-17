@@ -2,7 +2,7 @@ const APP_DATA = {
   categories: [
     { id: "all", uk: "Усе", en: "All" }, { id: "plastic", uk: "Пластик", en: "Plastic" },
     { id: "paper", uk: "Папір", en: "Paper" }, { id: "glass-metal", uk: "Скло / метал", en: "Glass / metal" },
-    { id: "hazardous", uk: "Небезпечне", en: "Hazardous" }, { id: "other", uk: "Залишкове", en: "Residual" }
+    { id: "hazardous", uk: "Небезпечне", en: "Hazardous" }, { id: "other", uk: "Щоденне сміття", en: "Everyday waste" }
   ],
   status: { recycle: {uk:"Переробляється",en:"Recyclable"}, station:{uk:"Лише на станцію",en:"Station only"}, no:{uk:"Залишкові відходи",en:"Residual waste"} },
   items: [
@@ -30,9 +30,13 @@ const APP_DATA = {
     ["Брудна серветка","Used tissue","other","🧻","no","Не підлягає переробці разом із чистим папером.","Not recyclable with clean paper."],
     ["Керамічна чашка","Ceramic mug","other","☕","no","Кераміка не є тарним склом — загорни уламки перед викиданням.","Ceramic is not packaging glass; wrap broken pieces before disposal."],
     ["Підгузок","Disposable diaper","other","🧷","no","Залишкові відходи. Не клади у вторсировину.","Residual waste. Keep out of recyclables."],
-    ["Тетрапак","Drink carton / Tetra Pak","paper","🧃","station","Спорожни, сполосни й сплюсни. Приймання залежить від міста.","Empty, rinse and flatten. Acceptance depends on your city."]
+    ["Тетрапак","Drink carton / Tetra Pak","paper","🧃","station","Спорожни, сполосни й сплюсни. Приймання залежить від міста.","Empty, rinse and flatten. Acceptance depends on your city."],
+    ["Жирна піца-коробка","Greasy pizza box","other","🍕","no","Забруднену жиром частину — у змішані відходи; чисту частину можна відокремити для паперу.","Put the greasy part in residual waste; separate any clean cardboard for paper recycling."],
+    ["Змішане побутове сміття","Mixed household waste","other","🗑️","no","Якщо відходи не можна відокремити для переробки чи компостування, викидай у контейнер для змішаних відходів.","If waste cannot be separated for recycling or composting, use the mixed-waste bin."],
+    ["Пил з пилососа","Vacuum dust","other","🧹","no","Викидай у змішані відходи; не клади до паперу чи вторсировини.","Put it in residual waste; do not put it with paper or recyclables."],
+    ["Недопалок","Cigarette butt","other","🚬","no","Повністю загаси й викидай у змішані відходи. Не кидай на землю.","Make sure it is fully extinguished and put it in residual waste. Do not litter."]
   ],
-  quickTags: ["Пляшка","Батарейка","Тетрапак","Чек","Стаканчик"],
+  quickTags: [["Пластикова пляшка","Plastic bottle"],["Картонна коробка","Cardboard box"],["Залишки їжі","Food scraps"],["Скляна банка","Glass jar"],["Батарейка","Battery"],["Пакет / плівка","Bag / film"],["Тетрапак","Tetra Pak carton"],["Підгузок","Disposable diaper"]],
   steps: [
     {uk:"Знайди вдома місце для сортування",en:"Set up a sorting spot at home"},
     {uk:"Почни з паперу, скла та пластику",en:"Start with paper, glass and plastic"},
