@@ -2,7 +2,7 @@
   const $ = (s, root=document) => root.querySelector(s);
   const langSelect = $("#language");
   let lang = localStorage.getItem("ug-lang") || "uk";
-  let category = "all", query = "", directoryGroup = "", directoryQuery = "", selectedDirectoryCell = null, quizIndex = 0, score = 0, answered = false;
+  let category = "all", query = "", directoryGroup = "", directorySubgroup = "", directoryQuery = "", selectedDirectoryCell = null, quizIndex = 0, score = 0, answered = false;
   const t = (uk,en) => lang === "uk" ? uk : en;
   const translations = {
     navGuide:["Довідник","Directory"],navSteps:["Як почати","Getting started"],navMarks:["Маркування","Markings"],navGame:["Гра","Game"],
@@ -11,7 +11,7 @@
     heroText:["Знайди, куди здати річ, і зроби перший крок до чистішого міста.","Find where to take an item and make your first step toward a cleaner city."],
     heroCta:["Відкрити довідник","Browse the directory"],heroNote:["Локальні поради для Дніпра та України","Local guidance for Dnipro and Ukraine"],
     directoryEyebrow:["01 / ДОВІДНИК ВТОРСИРОВИНИ","01 / RECYCLING DIRECTORY"],directoryTitle:["Довідник вторсировини","Recycling directory"],directoryText:["61 клітинка сортування з правилами приймання, підготовки та винятками зі станції Underground Dnipro.","Explore 61 sorting cells with acceptance, preparation, and exception rules from the Underground Dnipro station."],
-    directorySearch:["Наприклад, фольга, батарейка або контейнер №16","Try foil, battery, or container #16"],directoryCount:["клітинок","cells"],directoryNoResults:["Нічого не знайдено. Спробуй іншу назву або номер контейнера.","No matches. Try another item name or container number."],directoryChooseCategory:["Обери категорію, щоб переглянути її клітинки","Choose a category to browse its cells"],directoryBack:["← Усі категорії","← All categories"],directoryCellCount:["клітинок","cells"],directoryPlasticType:["Вид пластику","Plastic type"],directoryPlasticUnknown:["Окремий тип пластику в PDF не вказаний.","The PDF does not specify a distinct plastic type."],directoryPhotoAlt:["Зображення з PDF для клітинки","PDF image for cell"],directorySearchMatches:["Результати пошуку","Search results"],
+    directorySearch:["Наприклад, фольга, батарейка або контейнер №16","Try foil, battery, or container #16"],directoryCount:["клітинок","cells"],directoryNoResults:["Нічого не знайдено. Спробуй іншу назву або номер контейнера.","No matches. Try another item name or container number."],directoryChooseCategory:["Обери категорію","Choose a category"],directoryChooseSubgroup:["Обери підгрупу","Choose a subgroup"],directoryBackCategories:["← Усі категорії","← All categories"],directoryBackSubgroups:["← До підгруп","← Back to subgroups"],directoryCellCount:["клітинок","cells"],directoryPlasticType:["Вид пластику","Plastic type"],directoryPlasticUnknown:["Окремий тип пластику в PDF не вказаний.","The PDF does not specify a distinct plastic type."],directoryPhotoAlt:["Зображення з PDF для клітинки","PDF image for cell"],directorySearchMatches:["Результати пошуку","Search results"],
     directoryAccepted:["Що приймаємо","Accepted items"],directoryPreparation:["Як підготувати","How to prepare"],directoryNotAccepted:["Що не приймаємо","Not accepted"],directoryTarget:["Цільова клітинка","Target cell"],directoryContainer:["Контейнер №","Container #"],directorySearchLabel:["Пошук у довіднику","Search the directory"],directoryCategoriesLabel:["Категорії вторсировини","Recycling categories"],
     directoryNoPrep:["Окремі вимоги до підготовки у PDF не зазначені.","The PDF lists no specific preparation rules."],directoryNoExceptions:["Окремі винятки у PDF не зазначені.","The PDF lists no specific exceptions."],
     guideTitle:["Куди викинути?","Where does it go?"],guideText:["Почни вводити назву предмета — підкажемо, як підготувати його до переробки.","Type an item to learn how to prepare it for recycling."],
@@ -51,13 +51,16 @@
     const filters=$("#directory-filters"),grid=$("#directory-grid"),detail=$("#directory-detail");
     filters.replaceChildren();grid.replaceChildren();
     const needle=directoryQuery.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+    const activeSubgroup=APP_DATA.directorySubgroups.find(item=>item.id===directorySubgroup);
     const matches=APP_DATA.directoryCells.filter(cell=>{
       const inGroup=!directoryGroup||cell.group===directoryGroup;
+      const inSubgroup=!activeSubgroup||activeSubgroup.cells.includes(cell.number);
       const group=APP_DATA.directoryGroups.find(item=>item.id===cell.group);
       const haystack=(JSON.stringify(cell)+" "+group.uk+" "+group.en+" №"+cell.number+" #"+cell.number).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-      return inGroup&&(!needle||haystack.includes(needle));
+      return inGroup&&inSubgroup&&(!needle||haystack.includes(needle));
     });
     const groupName=id=>APP_DATA.directoryGroups.find(group=>group.id===id)[lang];
+    const subgroupForCell=number=>APP_DATA.directorySubgroups.find(item=>item.cells.includes(number));
     if(!directoryGroup&&!needle){
       $("#directory-count").textContent=directoryText("directoryChooseCategory");
       APP_DATA.directoryGroups.filter(group=>group.id!=="all").forEach(group=>{
@@ -68,10 +71,23 @@
       });
       detail.hidden=true;detail.replaceChildren();return;
     }
-    const back=directoryElement("button","directory-back",directoryText("directoryBack"));back.type="button";back.dataset.directoryBack="true";filters.append(back);
+    if(directoryGroup&&!directorySubgroup&&!needle){
+      const subgroups=APP_DATA.directorySubgroups.filter(item=>item.category===directoryGroup);
+      $("#directory-count").textContent=directoryText("directoryChooseSubgroup");
+      const back=directoryElement("button","directory-back",directoryText("directoryBackCategories"));back.type="button";back.dataset.directoryBack="true";filters.append(back);
+      filters.append(directoryElement("span","directory-active-category",groupName(directoryGroup)));
+      subgroups.forEach(subgroup=>{
+        const button=directoryElement("button","directory-category");button.type="button";button.dataset.directorySubgroup=subgroup.id;
+        button.append(directoryElement("span","directory-category-icon","↘"),directoryElement("strong","",subgroup[lang]),directoryElement("span","directory-category-count",subgroup.cells.length+" "+directoryText("directoryCellCount")));
+        grid.append(button);
+      });
+      detail.hidden=true;detail.replaceChildren();return;
+    }
+    const back=directoryElement("button","directory-back",directoryText(directorySubgroup?"directoryBackSubgroups":"directoryBackCategories"));back.type="button";back.dataset.directoryBack="true";filters.append(back);
     if(!directoryGroup&&needle){
       const caption=directoryElement("span","directory-search-caption",directoryText("directorySearchMatches"));filters.append(caption);
-    } else if(directoryGroup){filters.append(directoryElement("span","directory-active-category",groupName(directoryGroup)));}
+    } else if(directorySubgroup){filters.append(directoryElement("span","directory-active-category",activeSubgroup[lang]));}
+    else if(directoryGroup){filters.append(directoryElement("span","directory-active-category",groupName(directoryGroup)));}
     $("#directory-count").textContent=matches.length+" "+directoryText("directoryCount");
     if(!matches.length){
       grid.append(directoryElement("p","directory-empty",directoryText("directoryNoResults")));
@@ -83,7 +99,8 @@
       const top=directoryElement("span","directory-card-top");
       top.append(directoryElement("span","directory-cell-number",String(cell.number).padStart(2,"0")));
       top.append(directoryElement("span","directory-card-target","№ "+cell.number));
-      button.append(top,directoryElement("strong","directory-cell-title",cell[lang]),directoryElement("span","directory-cell-group",groupName(cell.group)));
+      const subgroup=subgroupForCell(cell.number);
+      button.append(top,directoryElement("strong","directory-cell-title",cell[lang]),directoryElement("span","directory-cell-group",subgroup?subgroup[lang]:groupName(cell.group)));
       grid.append(button);
     });
     const cell=matches.find(item=>item.number===selectedDirectoryCell);
@@ -92,7 +109,7 @@
     const photo=directoryElement("img","directory-photo");photo.src="assets/directory/cell-"+String(cell.number).padStart(2,"0")+".jpg";photo.alt=directoryText("directoryPhotoAlt")+" №"+cell.number;photo.loading="lazy";detail.append(photo);
     const header=directoryElement("div","directory-detail-header");
     const heading=directoryElement("div","");
-    heading.append(directoryElement("span","eyebrow","UNDERGROUND / "+groupName(cell.group)),directoryElement("h3","directory-detail-title",cell[lang]));
+    heading.append(directoryElement("span","eyebrow","UNDERGROUND / "+(subgroupForCell(cell.number)?.[lang]||groupName(cell.group))),directoryElement("h3","directory-detail-title",cell[lang]));
     header.append(heading,directoryElement("span","directory-target",directoryText("directoryContainer")+" "+cell.number));
     detail.append(header);
     if(cell.group==="plastic"){
@@ -113,8 +130,8 @@
   $("#search-input").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();renderItems()});
   $("#category-filters").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(b){category=b.dataset.category;renderFilters();renderItems()}});
   $("#directory-search").addEventListener("input",e=>{directoryQuery=e.target.value.trim();renderDirectory()});
-  $("#directory-filters").addEventListener("click",e=>{const b=e.target.closest("[data-directory-back]");if(b){directoryGroup="";directoryQuery="";$("#directory-search").value="";selectedDirectoryCell=null;renderDirectory();return}const group=e.target.closest("[data-directory-group]");if(group){directoryGroup=group.dataset.directoryGroup;selectedDirectoryCell=null;renderDirectory()}});
-  $("#directory-grid").addEventListener("click",e=>{const group=e.target.closest("[data-directory-group]");if(group){directoryGroup=group.dataset.directoryGroup;selectedDirectoryCell=null;renderDirectory();return}const b=e.target.closest("[data-directory-cell]");if(b){selectedDirectoryCell=Number(b.dataset.directoryCell);renderDirectory()}});
+  $("#directory-filters").addEventListener("click",e=>{const b=e.target.closest("[data-directory-back]");if(b){if(directorySubgroup){directorySubgroup=""}else{directoryGroup=""}directoryQuery="";$("#directory-search").value="";selectedDirectoryCell=null;renderDirectory()}});
+  $("#directory-grid").addEventListener("click",e=>{const group=e.target.closest("[data-directory-group]");if(group){directoryGroup=group.dataset.directoryGroup;directorySubgroup="";selectedDirectoryCell=null;renderDirectory();return}const subgroup=e.target.closest("[data-directory-subgroup]");if(subgroup){directorySubgroup=subgroup.dataset.directorySubgroup;selectedDirectoryCell=null;renderDirectory();return}const b=e.target.closest("[data-directory-cell]");if(b){selectedDirectoryCell=Number(b.dataset.directoryCell);renderDirectory()}});
   $("#quick-tags").addEventListener("click",e=>{const b=e.target.closest("[data-tag]");if(b){const item=APP_DATA.quickTags[+b.dataset.tag];$("#search-input").value=item;query=item.toLowerCase();category="all";renderFilters();renderItems();$("#search-input").focus()}});
   $("#checklist").addEventListener("change",e=>{if(e.target.matches("[data-step]")){const ids=[...document.querySelectorAll("[data-step]:checked")].map(x=>+x.dataset.step);localStorage.setItem("ug-steps",JSON.stringify(ids));e.target.closest(".step").classList.toggle("done",e.target.checked);updateProgress()}});
   $("#mark-grid").addEventListener("click",()=>{});
