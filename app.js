@@ -2,7 +2,7 @@
   const $ = (s, root=document) => root.querySelector(s);
   const langSelect = $("#language");
   let lang = localStorage.getItem("ug-lang") || "uk";
-  let category = "all", query = "", directoryGroup = "", directorySubgroup = "", directoryQuery = "", selectedDirectoryCell = null, quizIndex = 0, score = 0, answered = false;
+  let category = "other", query = "", directoryGroup = "", directorySubgroup = "", directoryQuery = "", selectedDirectoryCell = null, quizIndex = 0, score = 0, answered = false;
   const t = (uk,en) => lang === "uk" ? uk : en;
   const translations = {
     navGuide:["Довідник","Directory"],navSteps:["Як почати","Getting started"],navMarks:["Маркування","Markings"],navGame:["Гра","Game"],

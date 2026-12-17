@@ -1,8 +1,8 @@
 const APP_DATA = {
   categories: [
-    { id: "all", uk: "Усе", en: "All" }, { id: "plastic", uk: "Пластик", en: "Plastic" },
+    { id: "other", uk: "Щоденне сміття", en: "Everyday waste" }, { id: "plastic", uk: "Пластик", en: "Plastic" },
     { id: "paper", uk: "Папір", en: "Paper" }, { id: "glass-metal", uk: "Скло / метал", en: "Glass / metal" },
-    { id: "hazardous", uk: "Небезпечне", en: "Hazardous" }, { id: "other", uk: "Щоденне сміття", en: "Everyday waste" }
+    { id: "hazardous", uk: "Небезпечне", en: "Hazardous" }, { id: "all", uk: "Усе", en: "All" }
   ],
   status: { recycle: {uk:"Переробляється",en:"Recyclable"}, station:{uk:"Лише на станцію",en:"Station only"}, no:{uk:"Залишкові відходи",en:"Residual waste"} },
   items: [
