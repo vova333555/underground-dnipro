@@ -5,7 +5,7 @@
   let category = "other", query = "", directoryGroup = "", directorySubgroup = "", directoryQuery = "", selectedDirectoryCell = null, quizIndex = 0, score = 0, answered = false;
   const t = (uk,en) => lang === "uk" ? uk : en;
   const translations = {
-    navGuide:["Довідник","Directory"],navSteps:["Як почати","Getting started"],navMarks:["Маркування","Markings"],navGame:["Гра","Game"],
+    navHome:["Головна","Home"],navWhere:["Куди викинути?","Where does it go?"],navGuide:["Довідник","Directory"],navSteps:["Як почати","Getting started"],navMarks:["Маркування","Markings"],navGame:["Гра","Game"],
     eyebrow:["МЕНШЕ СМІТТЯ — БІЛЬШЕ МАЙБУТНЬОГО","LESS WASTE — MORE FUTURE"],
     heroTitle:["Сортувати —<br><em>це просто.</em>","Sorting —<br><em>made simple.</em>"],
     heroText:["Знайди, куди здати річ, і зроби перший крок до чистішого міста.","Find where to take an item and make your first step toward a cleaner city."],
@@ -143,9 +143,10 @@
   $("#theme-toggle").addEventListener("click",()=>{document.body.classList.toggle("dark");localStorage.setItem("ug-theme",document.body.classList.contains("dark")?"dark":"light")});
   if(localStorage.getItem("ug-theme")==="dark")document.body.classList.add("dark");
   langSelect.addEventListener("change",()=>{lang=langSelect.value;applyLanguage()});
-  const menu=$(".menu-toggle");menu.addEventListener("click",()=>{const open=$("#navigation").classList.toggle("open");menu.setAttribute("aria-expanded",open)});
-  $("#navigation").addEventListener("click",e=>{if(e.target.closest("a")){$("#navigation").classList.remove("open");menu.setAttribute("aria-expanded","false")}});
-  $(".search-shortcut").addEventListener("click",()=>{$("#guide").scrollIntoView();$("#search-input").focus()});
-  document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#guide").scrollIntoView();$("#search-input").focus()}});
+
+
+  $(".search-shortcut").addEventListener("click",()=>window.openSitePage("guide","#search-input"));
+  document.addEventListener("keydown",e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();window.openSitePage("guide","#search-input")}});
   applyLanguage();
 })();
+
