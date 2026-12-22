@@ -84,7 +84,7 @@
     if (action === "restart") { index = 0; answers = []; finished = false; render(true); }
     if (action === "plan") {
       const heading = document.querySelector("#steps-checklist");
-      heading?.scrollIntoView({ behavior: "smooth" });
+      heading?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
       heading?.focus({ preventScroll: true });
     }
   });

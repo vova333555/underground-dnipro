@@ -47,4 +47,19 @@
 .about-content p { color: var(--muted); font-size: clamp(16px, 2vw, 20px); line-height: 1.65; margin: 0 0 14px; }
 .about-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .about-link { border: 1px solid var(--line); color: var(--text); background: var(--card); }
+.faq-item .faq-answer,
+.faq-item.open .faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  padding: 0;
+  transition: grid-template-rows 260ms ease, opacity 200ms ease;
+}
+.faq-item.open .faq-answer { grid-template-rows: 1fr; opacity: 1; }
+.faq-answer-inner { min-height: 0; overflow: hidden; }
+.faq-answer-inner p { margin: 0 35px 19px 0; }
+@media (prefers-reduced-motion: reduce) {
+  .faq-item .faq-answer, .faq-item.open .faq-answer { transition: none; }
+  html { scroll-behavior: auto; }
+}
 
