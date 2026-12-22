@@ -43,9 +43,9 @@ const APP_DATA = {
     ["Тетрапак","Tetra Pak carton"],["Підгузок","Disposable diaper"]
   ],
   steps: [
-    {letter:"A",uk:["Підготуй місце","Обери 1–2 види відходів, які часто з’являються вдома. Постав окрему коробку або пакет."],en:["Set up a space","Choose one or two waste types you often generate. Set aside a box or bag."]},
-    {letter:"B",uk:["Підготуй матеріали","Спорожни упаковку, прибери залишки та висуши. Збирай різні матеріали окремо."],en:["Prepare materials","Empty packaging, remove residue and let it dry. Keep different materials separate."]},
-    {letter:"C",uk:["Знайди пункт збору","Перевір, що приймає найближчий пункт і як підготувати матеріали. Віднеси першу порцію на збір."],en:["Find a collection point","Check what your nearest collection point accepts and how to prepare it. Take in your first batch."]}
+    {letter:"A",uk:["Підготуй місце",["Обери 1–2 види відходів, які часто з’являються вдома.","Знайди зручне місце для сортування.","Постав окрему коробку або пакет."]],en:["Set up a space",["Choose one or two waste types you often generate.","Find a convenient place for sorting.","Set aside a box or bag."]]},
+    {letter:"B",uk:["Підготуй матеріали",["Спорожни упаковку.","Прибери залишки та висуши тару.","Збирай різні матеріали окремо."]],en:["Prepare materials",["Empty the packaging.","Remove residue and let it dry.","Keep different materials separate."]]},
+    {letter:"C",uk:["Знайди пункт збору",["Знайди найближчий пункт приймання.","Перевір, що він приймає та як усе підготувати.","Віднеси першу порцію на збір."]],en:["Find a collection point",["Find your nearest collection point.","Check what it accepts and how to prepare it.","Take in your first batch."]]}
   ],
   marks: [
     ["1 PET","Поліетилентерефталат","Пляшки для напоїв. Часто приймається окремо.","Polyethylene terephthalate","Drink bottles. Often collected separately.","#4caf50"],
