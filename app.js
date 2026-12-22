@@ -5,7 +5,7 @@
   let category = "other", query = "", directoryGroup = "", directorySubgroup = "", directoryQuery = "", selectedDirectoryCell = null, quizIndex = 0, score = 0, answered = false;
   const t = (uk,en) => lang === "uk" ? uk : en;
   const translations = {
-    navHome:["Головна","Home"],navWhere:["Куди викинути?","Where does it go?"],navGuide:["Довідник","Directory"],navSteps:["Як почати","Getting started"],navMarks:["Маркування","Markings"],navGame:["Гра","Game"],
+    aboutEyebrow:["ПРО СТАНЦІЮ","ABOUT THE STATION"],aboutTitle:["Що таке UNDERGROUND Dnipro?","What is UNDERGROUND Dnipro?"],aboutText:["UNDERGROUND Dnipro — станція сортування і переробки у Дніпрі. Тут різні матеріали розділяють за видами, щоб підготувати їх до подальшої переробки.","UNDERGROUND Dnipro is a sorting and recycling station in Dnipro. Different materials are separated by type to prepare them for further recycling."],aboutTextMore:["На сайті можна дізнатися, які речі приймають, як їх підготувати та в яку з 61 клітинки їх покласти.","On this site you can find out what is accepted, how to prepare it and which of the 61 cells to use."],navHome:["Головна","Home"],navWhere:["Куди викинути?","Where does it go?"],navGuide:["Довідник","Directory"],navSteps:["Як почати","Getting started"],navMarks:["Маркування","Markings"],navGame:["Гра","Game"],
     eyebrow:["МЕНШЕ СМІТТЯ — БІЛЬШЕ МАЙБУТНЬОГО","LESS WASTE — MORE FUTURE"],
     heroTitle:["Сортувати —<br><em>це просто.</em>","Sorting —<br><em>made simple.</em>"],
     heroText:["Знайди, куди здати річ, і зроби перший крок до чистішого міста.","Find where to take an item and make your first step toward a cleaner city."],

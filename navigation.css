@@ -41,4 +41,10 @@
   .multi-page .nav { gap: 18px; }
   .multi-page main { min-height: calc(100vh - 190px); }
 }
+.home-about { background: var(--bg); }
+.home-about .section-heading { margin-bottom: 20px; }
+.about-content { max-width: 760px; }
+.about-content p { color: var(--muted); font-size: clamp(16px, 2vw, 20px); line-height: 1.65; margin: 0 0 14px; }
+.about-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.about-link { border: 1px solid var(--line); color: var(--text); background: var(--card); }
 
