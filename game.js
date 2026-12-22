@@ -62,7 +62,11 @@
     const bin = event.target.closest("[data-bin]");
     if (bin && selected === null && !finished) {
       selected = bin.dataset.bin;
-      if (selected === APP_DATA.quiz[index].answer) score++;
+      if (selected === APP_DATA.quiz[index].answer) {
+        score++;
+        advance();
+        return;
+      }
       render();
       root.querySelector(".game-feedback")?.focus({ preventScroll: true });
       schedule();
