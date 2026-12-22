@@ -58,6 +58,7 @@ const APP_DATA = {
     ["20 PAP","Картон","Сухий і чистий картон зазвичай приймають.","Cardboard","Dry, clean cardboard is commonly accepted.","#4caf50"]
   ],
   quiz: [
+    {uk:"Пластикова пляшка",en:"Plastic bottle",emoji:"🧴",answer:"plastic",whyUk:"Спорожни пляшку й перевір, чи приймає її пункт збору.",whyEn:"Empty the bottle and check whether your collection point accepts it."},
     {uk:"Банка з-під напою",en:"Drink can",emoji:"🥫",answer:"glass-metal",whyUk:"Металеву банку спорожни й сполосни.",whyEn:"Empty and rinse the metal can."},
     {uk:"Батарейка",en:"Battery",emoji:"🔋",answer:"hazardous",whyUk:"Батарейки здають у спеціальні пункти.",whyEn:"Batteries go to dedicated collection points."},
     {uk:"Скляна банка",en:"Glass jar",emoji:"🫙",answer:"glass-metal",whyUk:"Скляну тару спорожни й сполосни.",whyEn:"Empty and rinse glass packaging."},

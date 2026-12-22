@@ -2,7 +2,7 @@
   const $ = (s, root=document) => root.querySelector(s);
   const langSelect = $("#language");
   let lang = localStorage.getItem("ug-lang") || "uk";
-  let category = "other", query = "", directoryGroup = "", directorySubgroup = "", directoryQuery = "", selectedDirectoryCell = null, quizIndex = 0, score = 0, answered = false;
+  let category = "other", query = "", directoryGroup = "", directorySubgroup = "", directoryQuery = "", selectedDirectoryCell = null;
   const t = (uk,en) => lang === "uk" ? uk : en;
   const translations = {
     aboutEyebrow:["ПРО СТАНЦІЮ","ABOUT THE STATION"],aboutTitle:["Що таке UNDERGROUND Dnipro?","What is UNDERGROUND Dnipro?"],aboutText:["UNDERGROUND Dnipro — станція сортування і переробки у Дніпрі. Тут різні матеріали розділяють за видами, щоб підготувати їх до подальшої переробки.","UNDERGROUND Dnipro is a sorting and recycling station in Dnipro. Different materials are separated by type to prepare them for further recycling."],aboutTextMore:["На сайті можна дізнатися, які речі приймають, як їх підготувати та в яку з 61 клітинки їх покласти.","On this site you can find out what is accepted, how to prepare it and which of the 61 cells to use."],navHome:["Головна","Home"],navWhere:["Куди викинути?","Where does it go?"],navGuide:["Довідник","Directory"],navSteps:["Як почати","Getting started"],navMarks:["Маркування","Markings"],navGame:["Гра","Game"],
@@ -31,7 +31,7 @@
     document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const pair=translations[el.dataset.i18nPlaceholder];if(pair)el.placeholder=pair[lang==="uk"?0:1]});
     $("#directory-search").setAttribute("aria-label",directoryText("directorySearchLabel"));
     $("#directory-filters").setAttribute("aria-label",directoryText("directoryCategoriesLabel"));
-    renderFilters();renderChips();renderItems();renderSteps();renderMarks();renderQuiz();renderFaq();renderDirectory();
+    renderFilters();renderChips();renderItems();renderSteps();renderMarks();renderFaq();renderDirectory();
   }
   function renderFilters(){ $("#category-filters").innerHTML=APP_DATA.categories.map(c=>'<button class="filter '+(category===c.id?'active':'')+'" data-category="'+c.id+'">'+c[lang]+'</button>').join(""); }
   function renderChips(){ $("#quick-tags").innerHTML=APP_DATA.quickTags.map((x,i)=>'<button class="chip" data-tag="'+i+'">'+x[lang==="uk"?0:1]+'</button>').join(""); }
@@ -43,7 +43,7 @@
   function renderSteps(){$("#start-plan").innerHTML=APP_DATA.steps.map(s=>'<article class="start-plan-card"><span class="start-plan-label">'+t("План ","Plan ")+s.letter+'</span><h4>'+s[lang][0]+'</h4><ul>'+s[lang][1].map(point=>'<li>'+point+'</li>').join("")+'</ul></article>').join("");}
 
   function renderMarks(){$("#mark-grid").innerHTML=APP_DATA.marks.map(m=>'<article class="mark-card"><div class="mark-code" style="border-color:'+m[5]+';color:'+m[5]+'">'+m[0]+'</div><h3>'+m[lang==="uk"?1:3]+'</h3><p>'+m[lang==="uk"?2:4]+'</p></article>').join("");}
-  function renderQuiz(){const q=APP_DATA.quiz[quizIndex%APP_DATA.quiz.length];$("#quiz-count").textContent=String(quizIndex%APP_DATA.quiz.length+1).padStart(2,"0")+" / 05";$("#quiz-emoji").textContent=q.emoji;$("#quiz-item").textContent=q[lang];$("#quiz-feedback").textContent=answered?(lang==="uk"?q.whyUk:q.whyEn):(lang==="uk"?"Куди її відсортуєш?":"Which bin would you choose?");$("#score").textContent=score;$("#bin-buttons").innerHTML=APP_DATA.categories.filter(c=>c.id!=="all").map(c=>'<button class="bin-button" data-bin="'+c.id+'" '+(answered?"disabled":"")+'>'+c[lang]+'</button>').join("");}
+
   function renderFaq(){$("#faq-list").innerHTML=APP_DATA.faq.map((f,i)=>'<article class="faq-item"><button class="faq-question" aria-expanded="false" aria-controls="faq-answer-'+i+'">'+f[lang==="uk"?0:2]+'<span>＋</span></button><div class="faq-answer" id="faq-answer-'+i+'" aria-hidden="true"><div class="faq-answer-inner"><p>'+f[lang==="uk"?1:3]+'</p></div></div></article>').join("");}
   function directoryText(key){return translations[key][lang==="uk"?0:1]}
   function directoryElement(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el}
@@ -136,8 +136,8 @@
 
   $("#mark-grid").addEventListener("click",()=>{});
   $("#faq-list").addEventListener("click",e=>{const b=e.target.closest(".faq-question");if(!b)return;const row=b.parentElement,open=!row.classList.contains("open");$("#faq-list").querySelectorAll(".faq-item.open").forEach(item=>{item.classList.remove("open");const button=item.querySelector(".faq-question");button.setAttribute("aria-expanded","false");button.querySelector("span").textContent="＋";item.querySelector(".faq-answer").setAttribute("aria-hidden","true")});if(open){row.classList.add("open");b.setAttribute("aria-expanded","true");b.querySelector("span").textContent="−";row.querySelector(".faq-answer").setAttribute("aria-hidden","false")}});
-  $("#bin-buttons").addEventListener("click",e=>{const b=e.target.closest("[data-bin]");if(!b||answered)return;const q=APP_DATA.quiz[quizIndex%APP_DATA.quiz.length];answered=true;if(b.dataset.bin===q.answer)score++;renderQuiz();$("#quiz-feedback").textContent=(b.dataset.bin===q.answer?(lang==="uk"?"Правильно! ":"Correct! "):(lang==="uk"?"Не зовсім. ":"Not quite. "))+(lang==="uk"?q.whyUk:q.whyEn)});
-  $("#next-question").addEventListener("click",()=>{quizIndex++;answered=false;renderQuiz()});
+
+
   $("#suggest-open").addEventListener("click",()=>$("#suggest-dialog").showModal());
   $("#suggest-form").addEventListener("submit",e=>{e.preventDefault();const name=$("#suggest-item").value.trim();if(name){$("#form-note").textContent=lang==="uk"?"Дякуємо! Пропозицію збережено для цієї сесії.":"Thanks! Your suggestion has been recorded for this session.";$("#suggest-item").value="";setTimeout(()=>$("#suggest-dialog").close(),1200)}});
   $("#theme-toggle").addEventListener("click",()=>{document.body.classList.toggle("dark");localStorage.setItem("ug-theme",document.body.classList.contains("dark")?"dark":"light")});
