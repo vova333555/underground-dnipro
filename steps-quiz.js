@@ -29,8 +29,8 @@
   let answers = [];
   let finished = false;
   const labels = {
-    uk: { title: "Квіз для початківців", step: "Питання", of: "з", back: "Назад", next: "Далі", result: "Показати результат", correct: "Правильно!", learn: "Пояснення", done: "Квіз завершено", score: "Правильних відповідей", plan: "Перейти до чеклиста", retry: "Пройти ще раз" },
-    en: { title: "Beginner quiz", step: "Question", of: "of", back: "Back", next: "Next", result: "Show result", correct: "Correct!", learn: "Explanation", done: "Quiz complete", score: "Correct answers", plan: "Go to the checklist", retry: "Try again" }
+    uk: { title: "Квіз для початківців", step: "Питання", of: "з", back: "Назад", next: "Далі", result: "Показати результат", correct: "Правильно!", learn: "Пояснення", done: "Квіз завершено", score: "Правильних відповідей", plan: "Перейти до плану", retry: "Пройти ще раз" },
+    en: { title: "Beginner quiz", step: "Question", of: "of", back: "Back", next: "Next", result: "Show result", correct: "Correct!", learn: "Explanation", done: "Quiz complete", score: "Correct answers", plan: "Go to the plan", retry: "Try again" }
   };
   const language = () => document.documentElement.lang === "en" ? "en" : "uk";
 

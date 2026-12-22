@@ -36,11 +36,16 @@ const APP_DATA = {
     ["Пил з пилососа","Vacuum dust","other","🧹","no","Викидай у змішані відходи; не клади до паперу чи вторсировини.","Put it in residual waste; do not put it with paper or recyclables."],
     ["Недопалок","Cigarette butt","other","🚬","no","Повністю загаси й викидай у змішані відходи. Не кидай на землю.","Make sure it is fully extinguished and put it in residual waste. Do not litter."]
   ],
-  quickTags: [["Пластикова пляшка","Plastic bottle"],["Картонна коробка","Cardboard box"],["Залишки їжі","Food scraps"],["Скляна банка","Glass jar"],["Батарейка","Battery"],["Пакет / плівка","Bag / film"],["Тетрапак","Tetra Pak carton"],["Підгузок","Disposable diaper"]],
+  quickTags: [
+    ["Пластикова пляшка","Plastic bottle"],["Картонна коробка","Cardboard box"],
+    ["Залишки їжі","Food scraps"],["Скляна банка","Glass jar"],
+    ["Батарейка","Battery"],["Пакет / плівка","Bag / film"],
+    ["Тетрапак","Tetra Pak carton"],["Підгузок","Disposable diaper"]
+  ],
   steps: [
-    {uk:"Знайди вдома місце для сортування",en:"Set up a sorting spot at home"},
-    {uk:"Почни з паперу, скла та пластику",en:"Start with paper, glass and plastic"},
-    {uk:"Знайди найближчу точку приймання",en:"Find your nearest collection point"}
+    {letter:"A",uk:["Підготуй місце","Обери 1–2 види відходів, які часто з’являються вдома. Постав окрему коробку або пакет."],en:["Set up a space","Choose one or two waste types you often generate. Set aside a box or bag."]},
+    {letter:"B",uk:["Підготуй матеріали","Спорожни упаковку, прибери залишки та висуши. Збирай різні матеріали окремо."],en:["Prepare materials","Empty packaging, remove residue and let it dry. Keep different materials separate."]},
+    {letter:"C",uk:["Знайди пункт збору","Перевір, що приймає найближчий пункт і як підготувати матеріали. Віднеси першу порцію на збір."],en:["Find a collection point","Check what your nearest collection point accepts and how to prepare it. Take in your first batch."]}
   ],
   marks: [
     ["1 PET","Поліетилентерефталат","Пляшки для напоїв. Часто приймається окремо.","Polyethylene terephthalate","Drink bottles. Often collected separately.","#4caf50"],
@@ -188,3 +193,4 @@ const APP_DATA = {
     {number:61,group:"other",uk:"Контейнер для використаної олії",en:"Used cooking oil container",accepted:{uk:"Відпрацьована рослинна олія з кухні, фритюрниці тощо.",en:"Used vegetable oil from kitchens, deep fryers, and similar sources."},prepare:{uk:"Приймають за плату — 10 грн за літр.",en:"Accepted for a fee of UAH 10 per liter."}}
   ]
 };
+
