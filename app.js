@@ -19,7 +19,7 @@
     stepsTitle:["Як почати сортувати?","How to start sorting?"],stepsText:["Пройди короткий квіз і почни з простих дій вдома.","Take a short quiz and start with simple actions at home."],stepsChecklistTitle:["З чого почати","Where to start"],
     progressLabel:["ТВІЙ ПРОГРЕС","YOUR PROGRESS"],progressText:["Кожна маленька дія має значення.","Every small action matters."],
     marksTitle:["Мова упаковки","Read the packaging"],marksText:["Маркування підкаже тип матеріалу. Воно не завжди гарантує, що річ приймуть у твоєму місті.","Markings identify material, but do not guarantee local acceptance."],
-    gameTitle:["Сортувальник","The sorter"],gameText:["Перевір інтуїцію: обери контейнер для предмета на картці.","Test your instincts: choose a bin for the item on the card."],gameStart:["Наступний предмет ↗","Next item ↗"],
+    gameTitle:["Сортувальник","The sorter"],gameText:["Вибери контейнер. Наступне питання відкриється автоматично.","Choose a bin. The next question opens automatically."],gameStart:["Наступний предмет ↗","Next item ↗"],
     scoreLabel:["РАХУНОК","SCORE"],quizPrompt:["Куди її відсортуєш?","Which bin would you choose?"],
     faqTitle:["Міфи та запитання","Myths & questions"],faqText:["Коротко про те, що найчастіше збиває з пантелику.","Quick answers to common questions."],
     footerLine:["Місто чистіше, коли кожен знає, що робити.","A cleaner city starts with knowing what to do."],backTop:["Нагору ↑","Back to top ↑"],
