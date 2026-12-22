@@ -16,7 +16,7 @@
     directoryNoPrep:["Окремі вимоги до підготовки у PDF не зазначені.","The PDF lists no specific preparation rules."],directoryNoExceptions:["Окремі винятки у PDF не зазначені.","The PDF lists no specific exceptions."],
     guideTitle:["Куди викинути?","Where does it go?"],guideText:["Почни вводити назву предмета — підкажемо, як підготувати його до переробки.","Type an item to learn how to prepare it for recycling."],
     searchPlaceholder:["Наприклад, пластикова пляшка","Try plastic bottle"],popularItems:["Найчастіші предмети","Common items"],suggest:["Не знайшли? Запропонувати предмет ↗","Can't find it? Suggest an item ↗"],
-    stepsTitle:["Почни з трьох кроків","Start with three steps"],stepsText:["Не потрібно змінювати все одразу. Обери одну звичку та рухайся у своєму темпі.","You don't need to change everything at once. Pick one habit and go at your own pace."],
+    stepsTitle:["Як почати сортувати?","How to start sorting?"],stepsText:["Пройди короткий квіз і почни з простих дій вдома.","Take a short quiz and start with simple actions at home."],stepsChecklistTitle:["План перших дій","Your first actions"],
     progressLabel:["ТВІЙ ПРОГРЕС","YOUR PROGRESS"],progressText:["Кожна маленька дія має значення.","Every small action matters."],
     marksTitle:["Мова упаковки","Read the packaging"],marksText:["Маркування підкаже тип матеріалу. Воно не завжди гарантує, що річ приймуть у твоєму місті.","Markings identify material, but do not guarantee local acceptance."],
     gameTitle:["Сортувальник","The sorter"],gameText:["Перевір інтуїцію: обери контейнер для предмета на картці.","Test your instincts: choose a bin for the item on the card."],gameStart:["Наступний предмет ↗","Next item ↗"],
